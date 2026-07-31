@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knight Run — Maze Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="game-card" aria-label="Knight Run maze game">
+        <header class="topbar">
+          <div class="brand"><span class="brand-mark">♞</span><span>KNIGHT RUN</span></div>
+          <div class="level-pill">LEVEL <strong id="level">1</strong><span>/ 10</span></div>
+        </header>
+
+        <div class="stats">
+          <div class="stat"><span class="stat-label">LIVES</span><span id="lives" class="hearts">♥ ♥ ♥ ♥ ♥</span></div>
+          <div class="stat coins-stat"><span class="stat-label">COINS</span><span id="coins" class="coins-count">0 / 0</span></div>
+          <div class="stat right"><span class="stat-label">STATUS</span><span id="status">FIND THE EXIT</span></div>
+        </div>
+
+        <div id="maze" class="maze" role="application" aria-label="Maze. Use arrow keys to move."></div>
+
+        <footer>
+          <p><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> Move through the maze</p>
+          <label class="colour-picker">KNIGHT
+            <select id="knight-colour" aria-label="Choose knight colour">
+              <option value="emerald">Emerald</option>
+              <option value="azure">Azure</option>
+              <option value="gold">Gold</option>
+              <option value="crimson">Crimson</option>
+              <option value="violet">Violet</option>
+            </select>
+          </label>
+          <button id="sound-toggle" type="button" aria-pressed="true">Sound: On</button>
+          <button id="restart" type="button">Restart level</button>
+        </footer>
+      </section>
+      <p class="hint">Reach the glowing gate. Avoid the wandering sentries.</p>
+    </main>
+
+    <div id="overlay" class="overlay visible" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <div class="dialog">
+        <p class="eyebrow">MISSION BRIEFING</p>
+        <h1 id="overlay-title">Knight Run</h1>
+        <p id="overlay-message">Navigate ten increasingly tangled mazes. The sentries drift randomly, so keep your distance and find the exit.</p>
+        <button id="start" type="button">Start run <span>→</span></button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
